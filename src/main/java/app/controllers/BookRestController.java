@@ -33,7 +33,6 @@ public class BookRestController {
         return repository.findById(id)
                 .orElseThrow(() -> new BookNotFoundException(id));
     }
-
     @PutMapping("/{id}")
     public BookEntity replaceBook(@RequestBody BookEntity newBook, @PathVariable Long id) {
         return repository.findById(id)
@@ -42,13 +41,15 @@ public class BookRestController {
                     book.setAuthor(newBook.getAuthor());
                     book.setPrice(newBook.getPrice());
                     book.setCopies(newBook.getCopies());
-                    return repository.save(book);
+                    // Force an immediate database sync to catch errors early
+                    return repository.saveAndFlush(book);
                 })
                 .orElseGet(() -> {
                     newBook.setId(id);
                     return repository.save(newBook);
                 });
     }
+
 
     @DeleteMapping("/{id}")
     public void deleteBook(@PathVariable Long id) {

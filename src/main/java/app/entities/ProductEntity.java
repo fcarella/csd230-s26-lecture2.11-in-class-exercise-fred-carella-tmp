@@ -20,8 +20,10 @@ public abstract class ProductEntity implements Serializable, SaleableItem {
     @JsonIgnore // FIX: Prevents infinite recursion with CartEntity
     private Set<CartEntity> carts = new java.util.HashSet<>();
 
-    @JsonIgnore // Optional: Hide UUID internal field from JSON output to keep it clean
+    @JsonIgnore
+    @Column(nullable = false, updatable = false) // Add updatable = false
     private String productId;
+
 
     public ProductEntity() {
         setProductId(UUID.randomUUID().toString());
